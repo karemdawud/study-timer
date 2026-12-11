@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study timer</title>
+  <meta name="description" content="A small pomodoro timer for studying: 25 minutes of focus, then a 5 minute break.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Study timer</h1>
+    <p class="hint">25 minutes of focus, then a 5 minute break. Repeat as long as you can.</p>
+
+    <!-- Which part of the cycle we are in: Focus or Break. -->
+    <p id="mode" class="mode">Focus</p>
+
+    <!-- The big numbers. script.js changes them every second. -->
+    <p id="time" class="time">25:00</p>
+
+    <!-- The thin bar that empties as the time goes. -->
+    <div class="bar" role="presentation">
+      <div id="bar-fill" class="bar-fill"></div>
+    </div>
+
+    <div class="buttons">
+      <button id="start" class="btn btn-main" type="button">Start</button>
+      <button id="reset" class="btn" type="button">Reset</button>
+    </div>
+
+    <p id="rounds" class="rounds">Focus rounds finished: 0</p>
+
+    <footer class="foot">
+      <a href="https://karemdawud.github.io/">Back to my page</a>
+    </footer>
+  </main>
+
+  <!-- The script goes at the end so the page above already exists. -->
+  <script src="script.js"></script>
+</body>
+</html>
