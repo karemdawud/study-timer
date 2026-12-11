@@ -1,0 +1,182 @@
+/* ============================================================
+   1. THE COLOURS
+   Change these to change how the page looks.
+   ============================================================ */
+:root {
+  --background: #f7f8fc;
+  --surface: #ffffff;
+  --ink: #14161c;
+  --muted: #5b6273;
+  --line: #e5e8f0;
+  --accent: #3b5bdb;    /* focus colour */
+  --break: #0f9d76;     /* break colour, a calm green */
+}
+
+/* ============================================================
+   2. THE BASICS
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background-color: var(--background);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.card {
+  background-color: var(--surface);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, 0.07);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+.hint {
+  margin: 0 auto 24px;
+  max-width: 320px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   3. THE CLOCK
+   ============================================================ */
+.mode {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* While the break is running, script.js adds the class "is-break"
+   to the card, and the label and the bar turn green. */
+.card.is-break .mode {
+  color: var(--break);
+}
+
+.time {
+  margin: 0;
+  font-size: 4.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;   /* the numbers do not jump around */
+}
+
+/* The thin bar under the time. */
+.bar {
+  height: 6px;
+  margin: 20px 0 26px;
+  background-color: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s linear;
+}
+
+.card.is-break .bar-fill {
+  background-color: var(--break);
+}
+
+/* ============================================================
+   4. THE BUTTONS
+   ============================================================ */
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: #cfd4e4;
+  background-color: #f4f6fd;
+}
+
+.btn-main {
+  color: #ffffff;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-main:hover {
+  background-color: #2f4bc4;
+  border-color: #2f4bc4;
+}
+
+.card.is-break .btn-main {
+  background-color: var(--break);
+  border-color: var(--break);
+}
+
+/* ============================================================
+   5. THE ROUND COUNT AND THE FOOTER
+   ============================================================ */
+.rounds {
+  margin: 22px 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.foot {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.foot a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   6. SMALL SCREENS
+   ============================================================ */
+@media (max-width: 420px) {
+  .time {
+    font-size: 3.4rem;
+  }
+
+  .card {
+    padding: 26px 18px 20px;
+  }
+}
